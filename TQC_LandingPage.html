@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQC 大脑潜能测评 | Smart Intelligence Edu</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand-blue: #1a3a8c;
+    --brand-purple: #4f3ab5;
+    --brand-light: #6b4fd8;
+    --brand-gold: #fbbf24;
+    --brand-grad: linear-gradient(135deg, #1a3a8c 0%, #3b35a8 40%, #6b4fd8 80%, #8b5cf6 100%);
+    --white: #ffffff;
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #5c5c7a;
+    --text-muted: #9090aa;
+    --border: #e2e2f0;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── STICKY NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-cube {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-grad);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 7px;
+    flex-shrink: 0;
+  }
+
+  .logo-cube div { border-radius: 2px; }
+  .cube-r { background: #ef4444; }
+  .cube-y { background: #fbbf24; }
+  .cube-b { background: #3b82f6; }
+  .cube-g { background: #10b981; }
+
+  .nav-brand { display: flex; flex-direction: column; }
+  .nav-brand .en { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
+  .nav-brand .en span { color: #2563eb; }
+  .nav-brand .cn { font-size: 10px; color: var(--text-secondary); letter-spacing: 0.5px; }
+
+  /* Lang Toggle */
+  .lang-toggle {
+    display: flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow: hidden;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: 30px;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--brand-grad);
+    color: #fff;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--brand-grad);
+    border-radius: var(--radius-xl);
+    padding: 4rem 3rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 span { color: var(--brand-gold); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .btn-hero {
+    display: inline-block;
+    background: #fff;
+    color: var(--brand-blue);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 40px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative; z-index: 1;
+  }
+
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-light);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .sec-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .sec-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 2.5rem;
+  }
+
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-light);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+
+  .pain-card:hover { box-shadow: 0 4px 16px rgba(107,79,216,0.12); }
+
+  .pain-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+
+  .pain-card strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .pain-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+  /* ── WHAT IS TQC ── */
+  .what-box {
+    background: linear-gradient(135deg, #f0edff 0%, #e8f0ff 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid #d4caf7;
+    text-align: center;
+  }
+
+  .what-box p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .what-box p strong { color: var(--text-primary); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  .tag {
+    background: #fff;
+    border: 1px solid #c4b5f7;
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brand-purple);
+  }
+
+  /* ── REPORT GRID ── */
+  .brain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 2.5rem;
+  }
+
+  .brain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .brain-card:hover { box-shadow: 0 4px 16px rgba(107,79,216,0.12); transform: translateY(-2px); }
+
+  .brain-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0edff, #e8f0ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin: 0 auto 10px;
+  }
+
+  .brain-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    margin-bottom: 4px;
+  }
+
+  .brain-label { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+  /* ── PERSONALITY ── */
+  .pers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 2.5rem;
+  }
+
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .p-card:hover { box-shadow: 0 4px 16px rgba(107,79,216,0.12); transform: translateY(-2px); }
+
+  .p-emoji { font-size: 34px; margin-bottom: 8px; }
+  .p-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .p-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 2.5rem; }
+
+  .step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--brand-grad);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .step-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+  /* ── TRUST ── */
+  .trust-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 2.5rem;
+  }
+
+  .trust-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .trust-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .trust-label { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .trust-sub { font-size: 12px; color: var(--text-secondary); }
+
+  /* ── CTA ── */
+  .cta-box {
+    background: var(--brand-grad);
+    border-radius: var(--radius-xl);
+    padding: 3.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .cta-box h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+    position: relative; z-index: 1;
+  }
+
+  .cta-box h3 span { color: var(--brand-gold); }
+
+  .cta-box p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--brand-gold);
+    color: var(--brand-blue);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px 44px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative; z-index: 1;
+  }
+
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  .cta-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 2.5rem 1.5rem 1.5rem;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-logo { display: flex; align-items: center; gap: 8px; }
+
+  .footer-cube {
+    width: 22px; height: 22px;
+    border-radius: 4px;
+    background: var(--brand-grad);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    padding: 3.5px;
+  }
+
+  .footer-cube div { border-radius: 1px; }
+
+  .footer-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .footer-tagline { font-size: 12px; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.5rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .brain-grid { grid-template-columns: 1fr 1fr; }
+    .pers-grid { grid-template-columns: 1fr 1fr; }
+    .trust-row { grid-template-columns: 1fr; }
+    .cta-box { padding: 2.5rem 1.5rem; }
+    .cta-box h3 { font-size: 1.4rem; }
+    .page { padding: 1.5rem 1rem 3rem; }
+    nav { padding: 0 1rem; }
+    .nav-brand .en { font-size: 11px; }
+    .lang-btn { padding: 5px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-cube">
+      <div class="cube-r"></div>
+      <div class="cube-y"></div>
+      <div class="cube-b"></div>
+      <div class="cube-g"></div>
+    </div>
+    <div class="nav-brand">
+      <div class="en"><span>SMART</span> INTELLIGENCE EDU</div>
+      <div class="cn" id="nav-sub">智赋宝智能发展中心</div>
+    </div>
+  </a>
+  <div class="lang-toggle">
+    <button class="lang-btn" id="btn-cn" onclick="setLang('cn')">中文</button>
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</nav>
+
+<!-- ── PAGE ── -->
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge" id="hero-badge">TQC Brain Potential Assessment</div>
+    <h1 id="hero-h1">Understand Your Child's Brain,<br><span id="hero-span">Unlock Their Limitless Future</span></h1>
+    <p class="hero-sub" id="hero-p">Every child is one of a kind. TQC uses science to uncover your child's strengths, learning style, and personality — so you can guide them on the right path.</p>
+    <a class="btn-hero" href="https://wa.me/601156395921" target="_blank" id="hero-btn">Learn More →</a>
+  </section>
+
+  <!-- PAIN POINTS -->
+  <div class="sec-label" id="pain-label">Do any of these sound familiar?</div>
+  <div class="sec-title" id="pain-title">Parents love their children,<br>but often don't know how to help</div>
+  <div class="sec-sub" id="pain-sub">It's not that your child isn't trying — you just need to understand them better.</div>
+
+  <div class="pain-grid">
+    <div class="pain-card"><div class="pain-icon">😤</div><div><strong id="p1t">My child won't listen</strong><p id="p1d">No matter how many times I say it, nothing changes.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">📚</div><div><strong id="p2t">No motivation to learn</strong><p id="p2d">Can't figure out what learning style works — money spent with little result.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">💬</div><div><strong id="p3t">Communication breakdown</strong><p id="p3d">My child shares less and less — we feel like strangers.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">🎯</div><div><strong id="p4t">Don't know how to guide them</strong><p id="p4d">Read countless parenting articles but still can't find what works.</p></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WHAT IS TQC -->
+  <div class="sec-label" id="what-label">What is TQC?</div>
+  <div class="sec-title" id="what-title">A Scientific Brain Development Assessment</div>
+
+  <div class="what-box">
+    <p id="what-p">TQC combines neuroscience, psychology, genetics, and AI big data analysis. By measuring brainwave and fingertip bioelectric data, it generates a personalised report that helps parents <strong id="what-strong">truly understand their child's current developmental stage.</strong></p>
+    <div class="tag-row">
+      <span class="tag" id="tag1">🧠 Neuroscience-based</span>
+      <span class="tag" id="tag2">🤖 AI big data analysis</span>
+      <span class="tag" id="tag3">⏱ ~5 minutes</span>
+      <span class="tag" id="tag4">✅ No radiation, safe</span>
+      <span class="tag" id="tag5">📊 Objective, no questionnaire</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REPORT -->
+  <div class="sec-label" id="report-label">What's in the report?</div>
+  <div class="sec-title" id="report-title">6 Core Analyses in One Report</div>
+  <div class="sec-sub" id="report-sub">Based on your child's current development — to help you guide them with confidence</div>
+
+  <div class="brain-grid">
+    <div class="brain-card"><div class="brain-icon">🧠</div><div class="brain-num" id="b1t">10 Brain Regions</div><div class="brain-label" id="b1d">Neuron activity levels<br>Discover strengths & potential</div></div>
+    <div class="brain-card"><div class="brain-icon">🐾</div><div class="brain-num" id="b2t">Personality Traits</div><div class="brain-label" id="b2d">Character & communication style<br>Strengthen your bond</div></div>
+    <div class="brain-card"><div class="brain-icon">📖</div><div class="brain-num" id="b3t">Learning Mode</div><div class="brain-label" id="b3d">Best-fit learning approach<br>Work smarter, not harder</div></div>
+    <div class="brain-card"><div class="brain-icon">⚖️</div><div class="brain-num" id="b4t">Left–Right Brain</div><div class="brain-label" id="b4d">Development ratio<br>Understand thinking style</div></div>
+    <div class="brain-card"><div class="brain-icon">💼</div><div class="brain-num" id="b5t">Work Style</div><div class="brain-label" id="b5d">Execution & stress resilience<br>Predict future trends</div></div>
+    <div class="brain-card"><div class="brain-icon">❤️</div><div class="brain-num" id="b6t">Parenting Tips</div><div class="brain-label" id="b6d">Personalised guidance<br>A more harmonious family</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PERSONALITY -->
+  <div class="sec-label" id="pers-label">What's your child's personality?</div>
+  <div class="sec-title" id="pers-title">4 Core Types, 76 Unique Combinations</div>
+  <div class="sec-sub" id="pers-sub">Find the exact communication key for your child</div>
+
+  <div class="pers-grid">
+    <div class="p-card"><div class="p-emoji">🐯</div><div class="p-name" id="per1n">Brave Tiger</div><div class="p-desc" id="per1d">Decisive · Loves challenges · Natural leader</div></div>
+    <div class="p-card"><div class="p-emoji">🦉</div><div class="p-name" id="per2n">Wise Owl</div><div class="p-desc" id="per2d">Logical · Detail-oriented · Deep thinker</div></div>
+    <div class="p-card"><div class="p-emoji">🐨</div><div class="p-name" id="per3n">Gentle Koala</div><div class="p-desc" id="per3d">Empathetic · Needs security · Values harmony</div></div>
+    <div class="p-card"><div class="p-emoji">🐉</div><div class="p-name" id="per4n">Flexible Dragon</div><div class="p-desc" id="per4d">Adaptable · Highly curious · Creative & free</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEPS -->
+  <div class="sec-label" id="steps-label">How to get started?</div>
+  <div class="sec-title" id="steps-title">Just 3 Simple Steps</div>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><strong id="s1t">Book a TQC Assessment</strong><p id="s1d">Takes ~5 minutes. Safe, no radiation, no questionnaire needed.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><strong id="s2t">Receive Your Personalised Report</strong><p id="s2d">AI analyses your child's brain data and generates a tailored growth report.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><strong id="s3t">1-on-1 Debrief + Smart Parenting AI</strong><p id="s3d">A consultant walks you through the report. AI assistant available 24/7 for parenting questions.</p></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRUST -->
+  <div class="trust-row">
+    <div class="trust-item"><span class="trust-icon">🏅</span><div class="trust-label" id="tr1t">Certified & Accredited</div><div class="trust-sub" id="tr1d">Chinese Academy of Sciences · IP Certified</div></div>
+    <div class="trust-item"><span class="trust-icon">🛡️</span><div class="trust-label" id="tr2t">Safe & Secure</div><div class="trust-sub" id="tr2d">No radiation · Strict data privacy</div></div>
+    <div class="trust-item"><span class="trust-icon">📊</span><div class="trust-label" id="tr3t">140 Million Data Points</div><div class="trust-sub" id="tr3d">Powering our AI analysis engine</div></div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-box" id="contact">
+    <h3 id="cta-h3">The best gift you can give your child<br><span id="cta-span">is truly understanding them</span></h3>
+    <p id="cta-p">Ages 3–16 are the golden window for brain development. The sooner you understand your child, the better you can guide them.</p>
+    <a class="btn-cta" href="https://wa.me/601156395921?text=Hi%2C%20I%27m%20interested%20to%20learn%20more%20about%20TQC%20Brain%20Assessment%20%F0%9F%A7%A0" target="_blank" id="cta-btn">Find Out More →</a>
+    <div class="cta-note" id="cta-note">* TQC is a developmental assessment tool, not a medical diagnostic device. Results are for reference only.</div>
+  </section>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-cube">
+      <div class="cube-r"></div><div class="cube-y"></div>
+      <div class="cube-b"></div><div class="cube-g"></div>
+    </div>
+    <div class="footer-name">Smart Intelligence Edu · 智赋宝智能发展中心</div>
+  </div>
+  <div class="footer-tagline" id="footer-tag">Empowering every child to shine ✦</div>
+</footer>
+
+<!-- ── BILINGUAL SCRIPT ── -->
+<script>
+const T = {
+  cn: {
+    navSub: '智赋宝智能发展中心',
+    heroBadge: 'TQC 大脑潜能测评',
+    heroH1: '了解孩子的大脑，<br><span id="hero-span">让成长更有方向</span>',
+    heroSpan: '让成长更有方向',
+    heroP: '每个孩子都是独一无二的。TQC 帮你科学了解孩子的优势、学习方式与性格特质，找到最适合的成长路径。',
+    heroBtn: '立即了解详情 →',
+    heroBtnHref: 'https://wa.me/601156395921?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A%E5%85%B3%E4%BA%8E%20TQC%20%E5%A4%A7%E8%84%91%E6%B5%8B%E8%AF%84%F0%9F%A7%A0',
+    ctaBtnHref: 'https://wa.me/601156395921?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A%E5%85%B3%E4%BA%8E%20TQC%20%E5%A4%A7%E8%84%91%E6%B5%8B%E8%AF%84%F0%9F%A7%A0',
+    painLabel: '你是否也有这些烦恼？',
+    painTitle: '很多父母爱孩子，<br>却不知道该怎么帮他',
+    painSub: '不是孩子不努力，而是我们还不够了解他。',
+    p1t: '孩子不听话', p1d: '讲了很多次还是不听，越说关系越僵。',
+    p2t: '学习提不起劲', p2d: '不知道什么方式最适合他，花了钱也没效果。',
+    p3t: '亲子沟通困难', p3d: '孩子越来越不愿分享，感觉越来越陌生。',
+    p4t: '不知如何引导', p4d: '看了很多育儿文章，还是找不到适合的方法。',
+    whatLabel: 'TQC 是什么？',
+    whatTitle: '科学的大脑发展测评系统',
+    whatP: 'TQC 结合脑科学、心理学、遗传学与 AI 大数据分析，通过采集孩子的大脑脑电波与指尖电位数据，生成专属报告，帮助父母',
+    whatStrong: '真正了解孩子现阶段的发展状态。',
+    tag1:'🧠 脑科学基础', tag2:'🤖 AI 大数据分析', tag3:'⏱ 约 5 分钟完成', tag4:'✅ 无辐射，安全', tag5:'📊 客观，无需填问卷',
+    reportLabel: '报告能看到什么？',
+    reportTitle: '一份报告，6 大核心分析',
+    reportSub: '从孩子现阶段发展出发，帮你找到陪伴方向',
+    b1t:'10 大脑区', b1d:'神经元活跃度<br>发现优势与潜能',
+    b2t:'人格特质', b2d:'性格与沟通方式<br>建立亲子连结',
+    b3t:'学习模式', b3d:'最适合的学习方式<br>事半功倍',
+    b4t:'左右脑', b4d:'发展比例<br>掌握思维特点',
+    b5t:'做事风格', b5d:'执行力与抗压力<br>预测发展趋势',
+    b6t:'亲子建议', b6d:'个性化陪伴方式<br>关系更和谐',
+    persLabel: '孩子是哪种性格？',
+    persTitle: '4 大人格，76 种组合',
+    persSub: '精准找到孩子的沟通钥匙，了解彼此才能靠近彼此',
+    per1n:'勇猛型老虎', per1d:'主动果断 · 喜欢挑战 · 有领导力',
+    per2n:'聪明型猫头鹰', per2d:'逻辑分析 · 重视细节 · 喜欢思考',
+    per3n:'温和型无尾熊', per3d:'重感情 · 重安全感 · 喜欢和谐',
+    per4n:'多变型可塑龙', per4d:'适应力强 · 好奇心强 · 灵活多变',
+    stepsLabel: '如何开始？',
+    stepsTitle: '只需 3 个步骤',
+    s1t:'预约 TQC 检测', s1d:'约 5 分钟完成，安全无辐射，无需填写问卷',
+    s2t:'获得专属分析报告', s2d:'AI 综合孩子大脑数据，生成专属成长报告',
+    s3t:'一对一讲解 + Smart Parenting AI', s3d:'顾问深度解读报告，AI 助理 24/7 随时解答育儿疑问',
+    tr1t:'多项权威认证', tr1d:'中科院 · 国家知识产权认证',
+    tr2t:'安全可靠', tr2d:'无辐射 · 严格数据保护',
+    tr3t:'1.4 亿笔数据', tr3d:'AI 大数据分析基础',
+    ctaH3: '给孩子最好的礼物，',
+    ctaSpan: '是真正了解他',
+    ctaP: '3–16 岁是大脑发育的黄金期。越早了解，越有力量陪伴孩子走对方向。',
+    ctaBtn: '立即了解更多详情 →',
+    ctaNote: '* TQC 为发展评估工具，非医疗诊断设备，结果仅供参考',
+    footerTag: '陪伴每一个孩子，闪耀属于自己的光芒 ✦'
+  },
+  en: {
+    navSub: 'Smart Intelligence Development Centre',
+    heroBadge: 'TQC Brain Potential Assessment',
+    heroH1: 'Understand Your Child\'s Brain,<br><span id="hero-span">Unlock Their Limitless Future</span>',
+    heroSpan: 'Unlock Their Limitless Future',
+    heroP: 'Every child is one of a kind. TQC uses science to uncover your child\'s strengths, learning style, and personality — so you can guide them on the right path.',
+    heroBtn: 'Learn More →',
+    heroBtnHref: 'https://wa.me/601156395921?text=Hi%2C%20I%27m%20interested%20to%20learn%20more%20about%20TQC%20Brain%20Assessment%20%F0%9F%A7%A0',
+    ctaBtnHref: 'https://wa.me/601156395921?text=Hi%2C%20I%27m%20interested%20to%20learn%20more%20about%20TQC%20Brain%20Assessment%20%F0%9F%A7%A0',
+    painLabel: 'Do any of these sound familiar?',
+    painTitle: 'Parents love their children,<br>but often don\'t know how to help',
+    painSub: 'It\'s not that your child isn\'t trying — you just need to understand them better.',
+    p1t:'My child won\'t listen', p1d:'No matter how many times I say it, nothing changes.',
+    p2t:'No motivation to learn', p2d:'Can\'t figure out what learning style works — money spent with little result.',
+    p3t:'Communication breakdown', p3d:'My child shares less and less — we feel like strangers.',
+    p4t:'Don\'t know how to guide them', p4d:'Read countless parenting articles but still can\'t find what works.',
+    whatLabel: 'What is TQC?',
+    whatTitle: 'A Scientific Brain Development Assessment',
+    whatP: 'TQC combines neuroscience, psychology, genetics, and AI big data analysis. By measuring brainwave and fingertip bioelectric data, it generates a personalised report that helps parents ',
+    whatStrong: 'truly understand their child\'s current developmental stage.',
+    tag1:'🧠 Neuroscience-based', tag2:'🤖 AI big data analysis', tag3:'⏱ ~5 minutes', tag4:'✅ No radiation, safe', tag5:'📊 Objective, no questionnaire',
+    reportLabel: 'What\'s in the report?',
+    reportTitle: '6 Core Analyses in One Report',
+    reportSub: 'Based on your child\'s current development — to help you guide them with confidence',
+    b1t:'10 Brain Regions', b1d:'Neuron activity levels<br>Discover strengths & potential',
+    b2t:'Personality Traits', b2d:'Character & communication style<br>Strengthen your bond',
+    b3t:'Learning Mode', b3d:'Best-fit learning approach<br>Work smarter, not harder',
+    b4t:'Left–Right Brain', b4d:'Development ratio<br>Understand thinking style',
+    b5t:'Work Style', b5d:'Execution & stress resilience<br>Predict future trends',
+    b6t:'Parenting Tips', b6d:'Personalised guidance<br>A more harmonious family',
+    persLabel: 'What\'s your child\'s personality?',
+    persTitle: '4 Core Types, 76 Unique Combinations',
+    persSub: 'Find the exact communication key for your child',
+    per1n:'Brave Tiger', per1d:'Decisive · Loves challenges · Natural leader',
+    per2n:'Wise Owl', per2d:'Logical · Detail-oriented · Deep thinker',
+    per3n:'Gentle Koala', per3d:'Empathetic · Needs security · Values harmony',
+    per4n:'Flexible Dragon', per4d:'Adaptable · Highly curious · Creative & free',
+    stepsLabel: 'How to get started?',
+    stepsTitle: 'Just 3 Simple Steps',
+    s1t:'Book a TQC Assessment', s1d:'Takes ~5 minutes. Safe, no radiation, no questionnaire needed.',
+    s2t:'Receive Your Personalised Report', s2d:'AI analyses your child\'s brain data and generates a tailored growth report.',
+    s3t:'1-on-1 Debrief + Smart Parenting AI', s3d:'A consultant walks you through the report. AI assistant available 24/7 for parenting questions.',
+    tr1t:'Certified & Accredited', tr1d:'Chinese Academy of Sciences · IP Certified',
+    tr2t:'Safe & Secure', tr2d:'No radiation · Strict data privacy',
+    tr3t:'140 Million Data Points', tr3d:'Powering our AI analysis engine',
+    ctaH3: 'The best gift you can give your child',
+    ctaSpan: 'is truly understanding them',
+    ctaP: 'Ages 3–16 are the golden window for brain development. The sooner you understand your child, the better you can guide them.',
+    ctaBtn: 'Find Out More →',
+    ctaNote: '* TQC is a developmental assessment tool, not a medical diagnostic device. Results are for reference only.',
+    footerTag: 'Empowering every child to shine ✦'
+  }
+};
+
+function set(id, html) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+}
+
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function setLang(lang) {
+  const d = T[lang];
+  document.documentElement.lang = lang === 'cn' ? 'zh' : 'en';
+
+  document.getElementById('btn-cn').classList.toggle('active', lang === 'cn');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  setText('nav-sub', d.navSub);
+  setText('hero-badge', d.heroBadge);
+  set('hero-h1', d.heroH1);
+  setText('hero-p', d.heroP);
+  setText('hero-btn', d.heroBtn);
+  document.getElementById('hero-btn').href = d.heroBtnHref;
+  document.getElementById('cta-btn').href = d.ctaBtnHref;
+
+  setText('pain-label', d.painLabel);
+  set('pain-title', d.painTitle);
+  setText('pain-sub', d.painSub);
+  ['p1','p2','p3','p4'].forEach(k => {
+    setText(k+'t', d[k+'t']);
+    setText(k+'d', d[k+'d']);
+  });
+
+  setText('what-label', d.whatLabel);
+  setText('what-title', d.whatTitle);
+  set('what-p', d.whatP + '<strong id="what-strong">' + d.whatStrong + '</strong>');
+  ['tag1','tag2','tag3','tag4','tag5'].forEach(k => setText(k, d[k]));
+
+  setText('report-label', d.reportLabel);
+  setText('report-title', d.reportTitle);
+  setText('report-sub', d.reportSub);
+  ['b1','b2','b3','b4','b5','b6'].forEach(k => {
+    setText(k+'t', d[k+'t']);
+    set(k+'d', d[k+'d']);
+  });
+
+  setText('pers-label', d.persLabel);
+  setText('pers-title', d.persTitle);
+  setText('pers-sub', d.persSub);
+  ['per1','per2','per3','per4'].forEach(k => {
+    setText(k+'n', d[k+'n']);
+    setText(k+'d', d[k+'d']);
+  });
+
+  setText('steps-label', d.stepsLabel);
+  setText('steps-title', d.stepsTitle);
+  ['s1','s2','s3'].forEach(k => {
+    setText(k+'t', d[k+'t']);
+    setText(k+'d', d[k+'d']);
+  });
+
+  ['tr1','tr2','tr3'].forEach(k => {
+    setText(k+'t', d[k+'t']);
+    setText(k+'d', d[k+'d']);
+  });
+
+  set('cta-h3', d.ctaH3 + '<br><span id="cta-span">' + d.ctaSpan + '</span>');
+  setText('cta-p', d.ctaP);
+  setText('cta-btn', d.ctaBtn);
+  setText('cta-note', d.ctaNote);
+  setText('footer-tag', d.footerTag);
+}
+
+setLang('en');
+</script>
+</body>
+</html>
